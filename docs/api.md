@@ -49,7 +49,7 @@ Tüm listeler en fazla 50 kayıt verir. Sonraki 50 için `?sayfa=2` yazılır. 5
 
 ## Şikâyet detayı
 
-Örnek cevap: [`frontend/ornek-veri/sikayet-1.json`](../frontend/ornek-veri/sikayet-1.json)
+Örnek cevaplar: [`sikayet-1.json`](../frontend/ornek-veri/sikayet-1.json), [`sikayet-2.json`](../frontend/ornek-veri/sikayet-2.json), [`sikayet-3.json`](../frontend/ornek-veri/sikayet-3.json)
 
 Listedeki alanlara ek olarak:
 

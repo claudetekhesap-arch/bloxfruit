@@ -241,7 +241,23 @@ h1, h2, .site-adi {
 }
 .kart .bayrak { width: 5.5rem; }
 
-.kart article {
+/* Bağlantı h3'ün içinde ama tıklama alanı bütün kart. */
+.kart:has(h3) { position: relative; }
+.kart h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.kart h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.kart:hover h3 a { text-decoration: underline; }
+.kart h3 a:focus-visible { outline: none; }
+.kart h3 a:focus-visible::after { outline: 3px solid var(--mavi); }
+
+.kart article,
+.detay-basi div {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: .5rem 1rem;
@@ -270,6 +286,54 @@ h1, h2, .site-adi {
   font-size: .95rem;
 }
 
+/* Şikâyet detayı */
+.detay-sayfasi { padding-block: 2rem 4rem; }
+
+.geri {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--derin-deniz);
+  font-weight: 700;
+  text-underline-offset: .25em;
+}
+.geri:focus-visible { outline-color: var(--mavi); }
+
+.detay-basi h1 {
+  font: 700 clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem)/1.2 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#detay section { margin-top: 2.5rem; }
+#detay h2 {
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+}
+
+.kanitlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+.kanitlar img,
+.kanitlar iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--derin-deniz);
+  color: white;
+}
+.kanitlar img { height: auto; }
+.kanitlar iframe { aspect-ratio: 16 / 9; }
+
+.yorumlar { max-width: 46rem; }
+.yorumlar li {
+  padding-block: 1rem;
+  border-top: 2px solid var(--halat);
+}
+.yazan { color: var(--murekkep); }
+.metin { overflow-wrap: anywhere; }
+
 /* Alt bilgi */
 .alt {
   padding-block: 1.5rem;
@@ -291,7 +355,8 @@ h1, h2, .site-adi {
     padding-right: 1rem;
   }
   .kart .bayrak { width: 3.25rem; }
-  .kart article { grid-template-columns: 1fr; }
+  .kart article,
+  .detay-basi div { grid-template-columns: 1fr; }
   .arama { flex-basis: 100%; }
   .menu { font-size: .95rem; }
   .menu small { display: block; line-height: 1; }

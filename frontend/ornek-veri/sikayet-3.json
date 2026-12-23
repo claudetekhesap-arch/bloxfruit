@@ -1,0 +1,16 @@
+{
+  "id": 3,
+  "sikayetEdilen": "ornek_isinlanan",
+  "aciklama": "Dövüş sırasında sürekli ışınlanıyor, hiçbir saldırı ona değmiyor. Videoda üç kez görünüyor.",
+  "durum": "inceleniyor",
+  "acan": "YesilKorsan",
+  "tarih": "2026-12-22T17:45:00Z",
+  "yorumSayisi": 0,
+  "kanitlar": [
+    {
+      "tur": "gorsel",
+      "url": "ornek-veri/kanit-ornek.svg"
+    }
+  ],
+  "yorumlar": []
+}

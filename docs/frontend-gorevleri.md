@@ -29,8 +29,8 @@ Sayfaları **Live Server** ile aç; çift tıklayarak açarsan `fetch` örnek ve
 ### 4. Detay sayfası
 `frontend/sikayet.html` dosyasını oluştur. Veri: `ornek-veri/sikayet-1.json`
 
-- [ ] Karta tıklayınca detay sayfası açılıyor
-- [ ] Açıklama, görsel, YouTube videosu ve yorumlar görünüyor
+- [x] Karta tıklayınca detay sayfası açılıyor
+- [x] Açıklama, görsel, YouTube videosu ve yorumlar görünüyor
 
 ## Sürüm 2: Katılma
 
