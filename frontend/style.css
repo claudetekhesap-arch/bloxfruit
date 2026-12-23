@@ -197,6 +197,8 @@ h1, h2, .site-adi {
 .sikayetler { padding-block: 3rem 4rem; }
 .sikayetler h2 { font-size: 1.9rem; }
 
+.liste-mesaji { margin-top: 1.25rem; }
+
 .kart-listesi {
   display: grid;
   gap: 1rem;

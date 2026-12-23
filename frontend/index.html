@@ -6,6 +6,7 @@
   <title>Hileci Şikâyet Forumu</title>
   <meta name="description" content="Blox Fruits oyuncularının hilecileri kanıtıyla bildirdiği, resmî olmayan şikâyet forumu.">
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
   <a class="atla" href="#sikayetler">Şikâyetlere geç</a>
@@ -59,50 +60,25 @@
     <section class="sayfa sikayetler" id="sikayetler">
       <h2>Son şikâyetler</h2>
 
-      <!-- Görev 2'de bu kartları app.js, örnek veriden oluşturacak. -->
-      <ul class="kart-listesi">
-        <li class="kart durum-inceleniyor">
-          <span class="bayrak" aria-hidden="true"></span>
-          <article>
-            <h3>ornek_isinlanan</h3>
-            <p class="durum">İnceleniyor</p>
-            <p class="aciklama">Dövüş sırasında sürekli ışınlanıyor, hiçbir saldırı ona değmiyor. Videoda üç kez görünüyor.</p>
-            <p class="bilgi">
-              <span>YesilKorsan bildirdi</span>
-              <time datetime="2026-12-22T17:45:00Z">22 Aralık 2026</time>
-              <span>0 yorum</span>
-            </p>
-          </article>
-        </li>
+      <p class="liste-mesaji" id="liste-mesaji" role="status">Şikâyetler yükleniyor…</p>
+      <ul class="kart-listesi" id="kart-listesi"></ul>
 
-        <li class="kart durum-banlandi">
+      <!-- Kart kalıbı: sayfada görünmez, app.js her şikâyet için bir kopyasını doldurur. -->
+      <template id="kart-kalibi">
+        <li class="kart">
           <span class="bayrak" aria-hidden="true"></span>
           <article>
-            <h3>ornek_ucan</h3>
-            <p class="durum">Banlandı</p>
-            <p class="aciklama">Uçma yeteneği olmadan adaların üstünde uçuyor ve yukarıdan saldırıyor.</p>
+            <h3></h3>
+            <p class="durum"></p>
+            <p class="aciklama"></p>
             <p class="bilgi">
-              <span>MaviKaptan bildirdi</span>
-              <time datetime="2026-12-21T14:10:00Z">21 Aralık 2026</time>
-              <span>5 yorum</span>
+              <span class="acan"></span>
+              <time></time>
+              <span class="yorum-sayisi"></span>
             </p>
           </article>
         </li>
-
-        <li class="kart durum-inceleniyor">
-          <span class="bayrak" aria-hidden="true"></span>
-          <article>
-            <h3>ornek_hizli</h3>
-            <p class="durum">İnceleniyor</p>
-            <p class="aciklama">Normalden çok daha hızlı koşuyor ve herkesi tek vuruşta yeniyor. Ekran görüntüsü ve video ekledim.</p>
-            <p class="bilgi">
-              <span>MaviKaptan bildirdi</span>
-              <time datetime="2026-12-20T18:30:00Z">20 Aralık 2026</time>
-              <span>2 yorum</span>
-            </p>
-          </article>
-        </li>
-      </ul>
+      </template>
     </section>
   </main>
 
