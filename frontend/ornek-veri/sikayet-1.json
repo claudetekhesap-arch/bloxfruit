@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "sikayetEdilen": "ornek_hizli",
+  "aciklama": "Normalden çok daha hızlı koşuyor ve herkesi tek vuruşta yeniyor. Ekran görüntüsü ve video ekledim.",
+  "durum": "inceleniyor",
+  "acan": "MaviKaptan",
+  "tarih": "2026-12-20T18:30:00Z",
+  "yorumSayisi": 2,
+  "kanitlar": [
+    { "tur": "gorsel", "url": "ornek-veri/kanit-ornek.svg" },
+    { "tur": "youtube", "videoId": "2Nik3Le2rDo" }
+  ],
+  "yorumlar": [
+    {
+      "id": 1,
+      "yazan": "YesilKorsan",
+      "metin": "Dün aynı kişi bizim sunucudaydı, ben de gördüm.",
+      "tarih": "2026-12-20T19:05:00Z"
+    },
+    {
+      "id": 2,
+      "yazan": "KirmiziDenizci",
+      "metin": "Videonun ikinci yarısında çok net belli oluyor.",
+      "tarih": "2026-12-21T09:20:00Z"
+    }
+  ]
+}

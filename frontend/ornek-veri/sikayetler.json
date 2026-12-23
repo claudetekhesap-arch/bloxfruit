@@ -1,0 +1,29 @@
+[
+  {
+    "id": 3,
+    "sikayetEdilen": "ornek_isinlanan",
+    "aciklama": "Dövüş sırasında sürekli ışınlanıyor, hiçbir saldırı ona değmiyor. Videoda üç kez görünüyor.",
+    "durum": "inceleniyor",
+    "acan": "YesilKorsan",
+    "tarih": "2026-12-22T17:45:00Z",
+    "yorumSayisi": 0
+  },
+  {
+    "id": 2,
+    "sikayetEdilen": "ornek_ucan",
+    "aciklama": "Uçma yeteneği olmadan adaların üstünde uçuyor ve yukarıdan saldırıyor.",
+    "durum": "banlandi",
+    "acan": "MaviKaptan",
+    "tarih": "2026-12-21T14:10:00Z",
+    "yorumSayisi": 5
+  },
+  {
+    "id": 1,
+    "sikayetEdilen": "ornek_hizli",
+    "aciklama": "Normalden çok daha hızlı koşuyor ve herkesi tek vuruşta yeniyor. Ekran görüntüsü ve video ekledim.",
+    "durum": "inceleniyor",
+    "acan": "MaviKaptan",
+    "tarih": "2026-12-20T18:30:00Z",
+    "yorumSayisi": 2
+  }
+]
