@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş yap - Hileci Şikâyet Forumu</title>
+  <meta name="description" content="Hileci Şikâyet Forumu hesabına giriş yap.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="hesap.js"></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="sayfa ust-ic">
+      <a class="site-adi" href="index.html">Hileci Şikâyet Forumu</a>
+      <nav aria-label="Ana menü">
+        <ul class="menu">
+          <li><a href="index.html">Şikâyetler</a></li>
+          <li><a href="sikayet-et.html">Şikâyet Et</a></li>
+          <!-- Giriş durumu öğrenilince menu.js uygun olanları gösterir. -->
+          <li data-goster="ziyaretci" hidden><a href="giris.html" aria-current="page">Giriş Yap</a></li>
+          <li data-goster="uye" hidden><a href="sikayetlerim.html">Şikâyetlerim</a></li>
+          <li data-goster="uye" hidden><span id="kullanici-adi"></span> <button id="cikis" type="button">Çıkış Yap</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sayfa form-sayfasi" id="icerik">
+    <h1>Giriş yap</h1>
+    <form class="form" id="hesap-formu" data-yol="/giris" method="post">
+      <div>
+        <label for="kullaniciAdi">Kullanıcı adı</label>
+        <input id="kullaniciAdi" name="kullaniciAdi" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" title="İngilizce harf, rakam ve alt çizgi kullanabilirsin" autocomplete="username" autocapitalize="none" spellcheck="false">
+      </div>
+      <div>
+        <label for="sifre">Şifre</label>
+        <p class="ipucu" id="sifre-ipucu">Bu sitedeki şifren. Roblox şifreni buraya yazma.</p>
+        <input id="sifre" name="sifre" type="password" required minlength="8" maxlength="128" autocomplete="current-password" aria-describedby="sifre-ipucu">
+      </div>
+      <p class="form-hatasi" id="form-hatasi" role="alert" hidden></p>
+      <button class="dugme">Giriş yap</button>
+    </form>
+    <p class="form-alti">Hesabın yok mu? <a id="diger-sayfa" href="kayit.html">Kayıt ol</a></p>
+  </main>
+
+  <footer class="alt">
+    <div class="sayfa">
+      <p><strong>Bu site resmî değildir.</strong> Bir hayran projesidir; Blox Fruits veya Roblox ile bağlantısı yoktur.</p>
+    </div>
+  </footer>
+</body>
+</html>

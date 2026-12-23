@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Şikâyetlerim - Hileci Şikâyet Forumu</title>
+  <meta name="description" content="Açtığın şikâyetler ve durumları.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="sikayetlerim.js"></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="sayfa ust-ic">
+      <a class="site-adi" href="index.html">Hileci Şikâyet Forumu</a>
+      <nav aria-label="Ana menü">
+        <ul class="menu">
+          <li><a href="index.html">Şikâyetler</a></li>
+          <li><a href="sikayet-et.html">Şikâyet Et</a></li>
+          <!-- Giriş durumu öğrenilince menu.js uygun olanları gösterir. -->
+          <li data-goster="ziyaretci" hidden><a href="giris.html">Giriş Yap</a></li>
+          <li data-goster="uye" hidden><a href="sikayetlerim.html" aria-current="page">Şikâyetlerim</a></li>
+          <li data-goster="uye" hidden><span id="kullanici-adi"></span> <button id="cikis" type="button">Çıkış Yap</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sayfa form-sayfasi" id="icerik">
+    <h1>Şikâyetlerim</h1>
+    <p class="liste-mesaji" id="liste-mesaji" role="status">Şikâyetler yükleniyor…</p>
+    <ul class="kart-listesi" id="kart-listesi"></ul>
+    <button class="dugme" id="daha-fazla" type="button" hidden>Daha fazla göster</button>
+
+    <!-- Kart kalıbı: sayfada görünmez, liste.js her şikâyet için bir kopyasını doldurur. -->
+    <template id="kart-kalibi">
+      <li class="kart">
+        <span class="bayrak" aria-hidden="true"></span>
+        <article>
+          <h3><a></a></h3>
+          <p class="durum"></p>
+          <p class="aciklama"></p>
+          <p class="bilgi">
+            <span class="acan"></span>
+            <time></time>
+            <span class="yorum-sayisi"></span>
+          </p>
+        </article>
+      </li>
+    </template>
+  </main>
+
+  <footer class="alt">
+    <div class="sayfa">
+      <p><strong>Bu site resmî değildir.</strong> Bir hayran projesidir; Blox Fruits veya Roblox ile bağlantısı yoktur.</p>
+    </div>
+  </footer>
+</body>
+</html>

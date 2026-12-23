@@ -1,7 +1,16 @@
+import { girisAdresi, oturumKapandiysaYonlendir } from "./menu.js";
 import { DURUM_ADLARI, iste, mesajGoster, tarihYaz } from "./ortak.js";
 
 const mesaj = document.querySelector("#detay-mesaji");
 const detay = document.querySelector("#detay");
+const yorumFormu = document.querySelector("#yorum-formu");
+const id = new URLSearchParams(location.search).get("id");
+
+// Yayında olmayan şikâyeti yalnızca açan kişi ve adminler görür; yoruma da kapalıdır.
+const DURUM_NOTLARI = {
+  bekliyor: "Bu şikâyet admin onayı bekliyor. Şimdilik yalnızca şikâyeti açan kişi ve adminler görebilir.",
+  reddedildi: "Kanıt yetersiz bulundu. Bu şikâyeti yalnızca açan kişi ve adminler görebilir.",
+};
 
 function gorselOlustur(kanit, sira) {
   const img = document.createElement("img");
@@ -35,6 +44,12 @@ function yorumOlustur(yorum) {
   return li;
 }
 
+function yorumSayisiniYaz() {
+  const sayi = detay.querySelector("#yorumlar").children.length;
+  detay.querySelector("#yorum-basligi").textContent = `Yorumlar (${sayi})`;
+  detay.querySelector("#yorum-yok").hidden = sayi > 0;
+}
+
 function detayiGoster(sikayet) {
   const yaz = (secici, metin) => {
     detay.querySelector(secici).textContent = metin;
@@ -45,17 +60,19 @@ function detayiGoster(sikayet) {
   yaz(".durum", DURUM_ADLARI[sikayet.durum]);
   yaz(".aciklama", sikayet.aciklama);
   yaz(".acan", `${sikayet.acan} bildirdi`);
-  yaz("#yorum-basligi", `Yorumlar (${sikayet.yorumlar.length})`);
   tarihYaz(detay.querySelector(".bilgi time"), sikayet.tarih);
 
   detay.querySelector("#kanitlar").replaceChildren(...sikayet.kanitlar.map(kanitOlustur));
   detay.querySelector("#yorumlar").replaceChildren(...sikayet.yorumlar.map(yorumOlustur));
-  detay.querySelector("#yorum-yok").hidden = sikayet.yorumlar.length > 0;
+  yorumSayisiniYaz();
+
+  const not = DURUM_NOTLARI[sikayet.durum] ?? "";
+  mesajGoster(detay.querySelector("#durum-notu"), not);
+  detay.querySelector("#yorum-bolumu").hidden = not !== "";
   detay.hidden = false;
 }
 
 async function detayiYukle() {
-  const id = new URLSearchParams(location.search).get("id");
   const bulunamadi = "Bu şikâyet bulunamadı. Kaldırılmış veya henüz yayınlanmamış olabilir.";
 
   if (!/^\d+$/.test(id)) return mesajGoster(mesaj, bulunamadi);
@@ -68,4 +85,28 @@ async function detayiYukle() {
   }
 }
 
+yorumFormu.addEventListener("submit", async (olay) => {
+  olay.preventDefault();
+  const dugme = yorumFormu.querySelector("button");
+  const hataYazisi = yorumFormu.querySelector("#form-hatasi");
+  dugme.disabled = true;
+  mesajGoster(hataYazisi, "");
+  try {
+    const yorum = await iste(`/sikayetler/${id}/yorumlar`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ metin: yorumFormu.elements.metin.value }),
+    });
+    detay.querySelector("#yorumlar").append(yorumOlustur(yorum));
+    yorumSayisiniYaz();
+    yorumFormu.reset();
+  } catch (hata) {
+    if (oturumKapandiysaYonlendir(hata)) return;
+    mesajGoster(hataYazisi, hata.message);
+  } finally {
+    dugme.disabled = false;
+  }
+});
+
+document.querySelector("#yorum-girisi").href = girisAdresi();
 detayiYukle();

@@ -6,6 +6,7 @@
   <title>Hileci Şikâyet Forumu</title>
   <meta name="description" content="Blox Fruits oyuncularının hilecileri kanıtıyla bildirdiği, resmî olmayan şikâyet forumu.">
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="menu.js"></script>
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -17,9 +18,11 @@
       <nav aria-label="Ana menü">
         <ul class="menu">
           <li><a href="index.html" aria-current="page">Şikâyetler</a></li>
-          <!-- Sürüm 2'de bu sayfalar yapılınca span'lar bağlantıya (a) dönüşecek. -->
-          <li><span>Şikâyet Et <small>yakında</small></span></li>
-          <li><span>Giriş Yap <small>yakında</small></span></li>
+          <li><a href="sikayet-et.html">Şikâyet Et</a></li>
+          <!-- Giriş durumu öğrenilince menu.js uygun olanları gösterir. -->
+          <li data-goster="ziyaretci" hidden><a href="giris.html">Giriş Yap</a></li>
+          <li data-goster="uye" hidden><a href="sikayetlerim.html">Şikâyetlerim</a></li>
+          <li data-goster="uye" hidden><span id="kullanici-adi"></span> <button id="cikis" type="button">Çıkış Yap</button></li>
         </ul>
       </nav>
     </div>
