@@ -2,14 +2,14 @@
 
 Frontend geliştiriciden backend geliştiriciye. Veri biçimi [api.md](api.md) dosyasında; burada yalnızca **hâlâ gereken** işler ve verilen kararlar durur.
 
-Son kontrol: 23 Aralık 2026, `backend/surum-2` branch'i (`967dd25`).
+Son kontrol: 23 Aralık 2026, `main` (`a150953`).
 
 ## Hâlâ gerekenler
 
 | # | İhtiyaç | Neden? | Öneri |
 |:---:|---|---|---|
-| 1 | `backend/surum-2` için pull request | Frontend'in Sürüm 2 sayfaları bu adresler `main`'e girince gerçekten çalışır | |
-| 2 | Hatanın hangi kutuya ait olduğu (zorunlu değil) | Mesajı formda doğru kutunun altında gösterebilmek için | `{ "hata": "...", "alan": "aciklama" }`. Olmazsa mesaj formun üstünde gösterilir |
+| 1 | Hatanın hangi kutuya ait olduğu (zorunlu değil) | Mesajı formda doğru kutunun altında gösterebilmek için | `{ "hata": "...", "alan": "aciklama" }`. Şimdilik mesaj, gönder düğmesinin üstünde gösteriliyor |
+| 2 | Hesap kilitleme sınırını gözden geçirmek (acil değil) | Bir ada 15 dakikada 20 yanlış şifre denenince hesabın sahibi de giremiyor; biri bunu bilerek yapabilir | Sayımı hesap ve internet adresi birlikte olacak şekilde yapmak |
 
 ## Karara bağlananlar
 
@@ -27,9 +27,9 @@ Son kontrol: 23 Aralık 2026, `backend/surum-2` branch'i (`967dd25`).
 
 ## Frontend'in uyacağı yeni kurallar
 
-- [ ] Listeler en fazla 50 kayıt verir. Arama tarayıcıda değil `?arama=` ile yapılacak, devamı `?sayfa=2` ile istenecek.
-- [ ] Her istek `401` dönebilir; o zaman giriş sayfası açılacak.
-- [ ] `admin` alanı yalnızca menüyü göstermek için kullanılacak.
+- [x] Listeler en fazla 50 kayıt verir. Arama `?arama=` ile, devamı `?sayfa=2` ile istenir (`frontend/gercek-api`).
+- [x] Üyelik gereken istek `401` dönerse giriş sayfası açılır (`frontend/surum-2`).
+- [ ] `admin` alanı yalnızca admin menüsünü göstermek için kullanılacak (Sürüm 3).
 
 ## Sayfalar ve adresler
 
