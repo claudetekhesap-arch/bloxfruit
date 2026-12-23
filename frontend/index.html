@@ -58,7 +58,13 @@
     </section>
 
     <section class="sayfa sikayetler" id="sikayetler">
-      <h2>Son şikâyetler</h2>
+      <div class="liste-basi">
+        <h2>Son şikâyetler</h2>
+        <div class="arama">
+          <label for="arama">Oyuncu ara</label>
+          <input type="search" id="arama" placeholder="Kullanıcı adı" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+      </div>
 
       <p class="liste-mesaji" id="liste-mesaji" role="status">Şikâyetler yükleniyor…</p>
       <ul class="kart-listesi" id="kart-listesi"></ul>

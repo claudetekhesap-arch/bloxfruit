@@ -23,8 +23,8 @@ Sayfaları **Live Server** ile aç; çift tıklayarak açarsan `fetch` örnek ve
 - [x] Hiç şikâyet yoksa "Henüz şikâyet yok" yaz
 
 ### 3. Arama
-- [ ] Kutuya yazınca yalnızca adı uyan oyuncular kalıyor
-- [ ] Büyük-küçük harf fark etmiyor
+- [x] Kutuya yazınca yalnızca adı uyan oyuncular kalıyor
+- [x] Büyük-küçük harf fark etmiyor
 
 ### 4. Detay sayfası
 `frontend/sikayet.html` dosyasını oluştur. Veri: `ornek-veri/sikayet-1.json`

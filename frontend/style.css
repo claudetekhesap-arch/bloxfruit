@@ -197,6 +197,32 @@ h1, h2, .site-adi {
 .sikayetler { padding-block: 3rem 4rem; }
 .sikayetler h2 { font-size: 1.9rem; }
 
+.liste-basi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.arama { flex: 0 1 20rem; }
+.arama label {
+  display: block;
+  margin-bottom: .25rem;
+  font-weight: 700;
+}
+.arama input {
+  width: 100%;
+  padding: .6rem .75rem;
+  background: var(--yelken);
+  border: 2px solid var(--derin-deniz);
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+}
+.arama input::placeholder { color: var(--soluk); }
+.arama input:focus-visible { outline-color: var(--mavi); }
+
 .liste-mesaji { margin-top: 1.25rem; }
 
 .kart-listesi {
@@ -266,6 +292,7 @@ h1, h2, .site-adi {
   }
   .kart .bayrak { width: 3.25rem; }
   .kart article { grid-template-columns: 1fr; }
+  .arama { flex-basis: 100%; }
   .menu { font-size: .95rem; }
   .menu small { display: block; line-height: 1; }
   .bilgi { column-gap: 1rem; }
