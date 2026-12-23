@@ -15,7 +15,7 @@ Oyun içindeki şikâyetler adminlerin karşısına çıkmıyor, hileciler takip
 | Yayındaki şikâyetleri ve yorumları okuma | ✓ | ✓ | ✓ |
 | Şikâyet açma, yorum yazma | | ✓ | ✓ |
 | Bekleyen şikâyetleri görme, durum değiştirme | | | ✓ |
-| Şikâyet veya yorum silme | | | ✓ |
+| Şikâyet veya yorum silme, üye engelleme | | | ✓ |
 
 "Admin", bu sitenin adminidir. Oyunun kendi adminleri siteyi kullanmak isterse onlara da admin hesabı açılır.
 
@@ -31,6 +31,8 @@ bekliyor ──> inceleniyor ──> banlandi
 - `inceleniyor`: Admin kanıtı uygun buldu. Herkes görür, üyeler yorum yapar.
 - `banlandi`: Oyuncunun oyunda banlandığı doğrulandı. Herkes görür.
 - `reddedildi`: Kanıt yetersiz. Yalnızca adminler ve şikâyeti açan kişi görür.
+
+Admin yanlış karar verirse sonuçlanan şikâyeti yeniden `inceleniyor` durumuna alabilir. Adminlerin her işlemi günlüğe yazılır.
 
 Şikâyetler onaydan sonra yayınlanır. Böylece kimse kanıtsız yere herkesin önünde suçlanmaz.
 
