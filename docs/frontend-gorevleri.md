@@ -8,11 +8,11 @@ Sayfaları **Live Server** ile aç; çift tıklayarak açarsan `fetch` örnek ve
 ### 1. Ana sayfanın görünüşü
 `frontend/index.html` ve `frontend/style.css` dosyalarını oluştur. Şimdilik JavaScript yok.
 
-- [ ] Üstte menü: site adı, "Şikâyetler", "Şikâyet Et", "Giriş Yap"
-- [ ] Elle yazılmış üç şikâyet kartı: kullanıcı adı, açıklama, durum, yorum sayısı
-- [ ] Her durumun kendi rengi var
-- [ ] Altta "Bu site resmî değildir" yazısı
-- [ ] Telefonda da düzgün görünüyor
+- [x] Üstte menü: site adı, "Şikâyetler", "Şikâyet Et", "Giriş Yap"
+- [x] Elle yazılmış üç şikâyet kartı: kullanıcı adı, açıklama, durum, yorum sayısı
+- [x] Her durumun kendi rengi var
+- [x] Altta "Bu site resmî değildir" yazısı
+- [x] Telefonda da düzgün görünüyor
 
 ### 2. Kartları veriden oluştur
 `frontend/app.js` dosyasını oluştur.
