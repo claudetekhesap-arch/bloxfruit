@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Şikâyet et - Hileci Şikâyet Forumu</title>
+  <meta name="description" content="Bir hileciyi kanıtıyla şikâyet et.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="sikayet-et.js"></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="sayfa ust-ic">
+      <a class="site-adi" href="index.html">Hileci Şikâyet Forumu</a>
+      <nav aria-label="Ana menü">
+        <ul class="menu">
+          <li><a href="index.html">Şikâyetler</a></li>
+          <li><a href="sikayet-et.html" aria-current="page">Şikâyet Et</a></li>
+          <!-- Giriş durumu öğrenilince menu.js uygun olanları gösterir. -->
+          <li data-goster="ziyaretci" hidden><a href="giris.html">Giriş Yap</a></li>
+          <li data-goster="uye" hidden><a href="sikayetlerim.html">Şikâyetlerim</a></li>
+          <li data-goster="uye" hidden><span id="kullanici-adi"></span> <button id="cikis" type="button">Çıkış Yap</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sayfa form-sayfasi" id="icerik">
+    <h1>Şikâyet et</h1>
+    <p>Şikâyetin önce admin onayına gider. Onaylanana kadar yalnızca sen ve adminler görür.</p>
+
+    <!-- Giriş yapılmışsa sikayet-et.js görünür yapar. -->
+    <form class="form" id="sikayet-formu" hidden>
+      <div>
+        <label for="sikayetEdilen">Şikâyet edilen oyuncunun adı</label>
+        <p class="ipucu" id="ad-ipucu">Oyundaki kullanıcı adı. Gerçek ad yazma.</p>
+        <input id="sikayetEdilen" name="sikayetEdilen" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" title="İngilizce harf, rakam ve alt çizgi kullanabilirsin" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="ad-ipucu">
+      </div>
+      <div>
+        <label for="aciklama">Ne oldu?</label>
+        <p class="ipucu" id="aciklama-ipucu">20-1000 karakter. Ne yaptığını ve nerede gördüğünü anlat.</p>
+        <textarea id="aciklama" name="aciklama" required minlength="20" maxlength="1000" rows="6" aria-describedby="aciklama-ipucu"></textarea>
+      </div>
+      <fieldset>
+        <legend>Kanıt</legend>
+        <p class="ipucu">En az birini ekle. Görselde sohbet varsa diğer kişilerin adlarını kapat.</p>
+        <div>
+          <label for="gorseller">Görseller</label>
+          <p class="ipucu" id="gorsel-ipucu">En fazla 3 tane; PNG, JPEG veya WebP; her biri en fazla 5 MB.</p>
+          <input id="gorseller" name="gorseller" type="file" multiple accept="image/png,image/jpeg,image/webp" aria-describedby="gorsel-ipucu">
+        </div>
+        <div>
+          <label for="youtubeLinki">YouTube linki</label>
+          <input id="youtubeLinki" name="youtubeLinki" type="url" placeholder="https://youtu.be/…" autocomplete="off">
+        </div>
+      </fieldset>
+      <p class="form-hatasi" id="form-hatasi" role="alert" hidden></p>
+      <button class="dugme">Şikâyeti gönder</button>
+    </form>
+  </main>
+
+  <footer class="alt">
+    <div class="sayfa">
+      <p><strong>Bu site resmî değildir.</strong> Bir hayran projesidir; Blox Fruits veya Roblox ile bağlantısı yoktur.</p>
+    </div>
+  </footer>
+</body>
+</html>

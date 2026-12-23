@@ -17,9 +17,11 @@
       <nav aria-label="Ana menü">
         <ul class="menu">
           <li><a href="index.html">Şikâyetler</a></li>
-          <!-- Sürüm 2'de bu sayfalar yapılınca span'lar bağlantıya (a) dönüşecek. -->
-          <li><span>Şikâyet Et <small>yakında</small></span></li>
-          <li><span>Giriş Yap <small>yakında</small></span></li>
+          <li><a href="sikayet-et.html">Şikâyet Et</a></li>
+          <!-- Giriş durumu öğrenilince menu.js uygun olanları gösterir. -->
+          <li data-goster="ziyaretci" hidden><a href="giris.html">Giriş Yap</a></li>
+          <li data-goster="uye" hidden><a href="sikayetlerim.html">Şikâyetlerim</a></li>
+          <li data-goster="uye" hidden><span id="kullanici-adi"></span> <button id="cikis" type="button">Çıkış Yap</button></li>
         </ul>
       </nav>
     </div>
@@ -44,15 +46,27 @@
         </div>
       </header>
 
+      <p class="durum-notu" id="durum-notu" hidden></p>
+
       <section aria-labelledby="kanit-basligi">
         <h2 id="kanit-basligi">Kanıtlar</h2>
         <ul class="kanitlar" id="kanitlar"></ul>
       </section>
 
-      <section aria-labelledby="yorum-basligi">
+      <section aria-labelledby="yorum-basligi" id="yorum-bolumu">
         <h2 id="yorum-basligi">Yorumlar</h2>
         <p id="yorum-yok">Henüz yorum yok</p>
         <ul class="yorumlar" id="yorumlar"></ul>
+
+        <p data-goster="ziyaretci" hidden><a id="yorum-girisi">Yorum yazmak için giriş yap</a></p>
+        <form class="form" id="yorum-formu" data-goster="uye" hidden>
+          <div>
+            <label for="metin">Yorumun</label>
+            <textarea id="metin" name="metin" required maxlength="500" rows="3"></textarea>
+          </div>
+          <p class="form-hatasi" id="form-hatasi" role="alert" hidden></p>
+          <button class="dugme">Yorumu gönder</button>
+        </form>
       </section>
 
       <template id="yorum-kalibi">

@@ -35,10 +35,10 @@ Sayfalar gerçek API'yi kullanır, bu yüzden Live Server ile değil backend ile
 
 ## Sürüm 2: Katılma
 
-- [ ] Kayıt ve giriş sayfası
-- [ ] Şikâyet formu: kullanıcı adı, açıklama, görsel, YouTube linki
-- [ ] Yorum yazma kutusu
-- [ ] Backend'den gelen hata mesajını gösterme
+- [x] Kayıt ve giriş sayfası
+- [x] Şikâyet formu: kullanıcı adı, açıklama, görsel, YouTube linki
+- [x] Yorum yazma kutusu
+- [x] Backend'den gelen hata mesajını gösterme
 
 ## Sürüm 3: Yönetme
 
