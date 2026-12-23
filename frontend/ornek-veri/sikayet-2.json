@@ -1,0 +1,47 @@
+{
+  "id": 2,
+  "sikayetEdilen": "ornek_ucan",
+  "aciklama": "Uçma yeteneği olmadan adaların üstünde uçuyor ve yukarıdan saldırıyor.",
+  "durum": "banlandi",
+  "acan": "MaviKaptan",
+  "tarih": "2026-12-21T14:10:00Z",
+  "yorumSayisi": 5,
+  "kanitlar": [
+    {
+      "tur": "gorsel",
+      "url": "ornek-veri/kanit-ornek.svg"
+    }
+  ],
+  "yorumlar": [
+    {
+      "id": 3,
+      "yazan": "KirmiziDenizci",
+      "metin": "Bana da yukarıdan saldırdı.",
+      "tarih": "2026-12-21T15:00:00Z"
+    },
+    {
+      "id": 4,
+      "yazan": "YesilKorsan",
+      "metin": "Ekran görüntüsü çok net.",
+      "tarih": "2026-12-21T15:01:00Z"
+    },
+    {
+      "id": 5,
+      "yazan": "KirmiziDenizci",
+      "metin": "Üç gündür aynı şeyi yapıyor.",
+      "tarih": "2026-12-21T15:02:00Z"
+    },
+    {
+      "id": 6,
+      "yazan": "YesilKorsan",
+      "metin": "Umarım banlanır.",
+      "tarih": "2026-12-21T15:03:00Z"
+    },
+    {
+      "id": 7,
+      "yazan": "KirmiziDenizci",
+      "metin": "Banlanmış, teşekkürler!",
+      "tarih": "2026-12-21T15:04:00Z"
+    }
+  ]
+}

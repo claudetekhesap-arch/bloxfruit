@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hileci Şikâyet Forumu</title>
+  <meta name="description" content="Bir hileci şikâyetinin kanıtları, durumu ve yorumları.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="sikayet.js"></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="sayfa ust-ic">
+      <a class="site-adi" href="index.html">Hileci Şikâyet Forumu</a>
+      <nav aria-label="Ana menü">
+        <ul class="menu">
+          <li><a href="index.html">Şikâyetler</a></li>
+          <!-- Sürüm 2'de bu sayfalar yapılınca span'lar bağlantıya (a) dönüşecek. -->
+          <li><span>Şikâyet Et <small>yakında</small></span></li>
+          <li><span>Giriş Yap <small>yakında</small></span></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sayfa detay-sayfasi" id="icerik">
+    <a class="geri" href="index.html">Tüm şikâyetler</a>
+    <p id="detay-mesaji" role="status">Şikâyet yükleniyor…</p>
+
+    <!-- sikayet.js veriyi okuyunca doldurur ve görünür yapar. -->
+    <article id="detay" hidden>
+      <header class="kart detay-basi">
+        <span class="bayrak" aria-hidden="true"></span>
+        <div>
+          <h1></h1>
+          <p class="durum"></p>
+          <p class="aciklama"></p>
+          <p class="bilgi">
+            <span class="acan"></span>
+            <time></time>
+          </p>
+        </div>
+      </header>
+
+      <section aria-labelledby="kanit-basligi">
+        <h2 id="kanit-basligi">Kanıtlar</h2>
+        <ul class="kanitlar" id="kanitlar"></ul>
+      </section>
+
+      <section aria-labelledby="yorum-basligi">
+        <h2 id="yorum-basligi">Yorumlar</h2>
+        <p id="yorum-yok">Henüz yorum yok</p>
+        <ul class="yorumlar" id="yorumlar"></ul>
+      </section>
+
+      <template id="yorum-kalibi">
+        <li>
+          <p class="bilgi">
+            <strong class="yazan"></strong>
+            <time></time>
+          </p>
+          <p class="metin"></p>
+        </li>
+      </template>
+    </article>
+  </main>
+
+  <footer class="alt">
+    <div class="sayfa">
+      <p><strong>Bu site resmî değildir.</strong> Bir hayran projesidir; Blox Fruits veya Roblox ile bağlantısı yoktur.</p>
+    </div>
+  </footer>
+</body>
+</html>

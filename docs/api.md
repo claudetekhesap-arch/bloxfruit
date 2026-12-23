@@ -41,7 +41,7 @@ Frontend'i de backend sunar; ikisi aynı adreste çalıştığı için CORS ayar
 
 ## Şikâyet detayı
 
-Örnek cevap: [`frontend/ornek-veri/sikayet-1.json`](../frontend/ornek-veri/sikayet-1.json)
+Örnek cevaplar: [`sikayet-1.json`](../frontend/ornek-veri/sikayet-1.json), [`sikayet-2.json`](../frontend/ornek-veri/sikayet-2.json), [`sikayet-3.json`](../frontend/ornek-veri/sikayet-3.json)
 
 Listedeki alanlara ek olarak:
 
