@@ -286,6 +286,30 @@ h1, h2, .site-adi {
   font-size: .95rem;
 }
 
+.kart-listesi .aciklama {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.dugme {
+  padding: .7rem 1.25rem;
+  background: var(--derin-deniz);
+  border: 0;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dugme:hover { background: var(--mavi); }
+.dugme:disabled {
+  opacity: .6;
+  cursor: progress;
+}
+.dugme:focus-visible { outline-color: var(--mavi); }
+#daha-fazla { margin-top: 1.5rem; }
+
 /* Şikâyet detayı */
 .detay-sayfasi { padding-block: 2rem 4rem; }
 

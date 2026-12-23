@@ -1,7 +1,8 @@
 # Frontend görevleri
 
 Sırayla git. Her görev ayrı bir branch ve ayrı bir pull request.
-Sayfaları **Live Server** ile aç; çift tıklayarak açarsan `fetch` örnek veriyi okuyamaz.
+Sayfalar gerçek API'yi kullanır, bu yüzden Live Server ile değil backend ile açılır: `backend/` klasöründe
+`npm run dev` çalıştır, <http://127.0.0.1:3000> adresini aç. Kurulum: [backend/README.md](../backend/README.md)
 
 ## Sürüm 1: Okuma
 

@@ -1,4 +1,4 @@
-import { DURUM_ADLARI, detayAdresi, mesajGoster, tarihYaz } from "./ortak.js";
+import { DURUM_ADLARI, iste, mesajGoster, tarihYaz } from "./ortak.js";
 
 const mesaj = document.querySelector("#detay-mesaji");
 const detay = document.querySelector("#detay");
@@ -60,14 +60,11 @@ async function detayiYukle() {
 
   if (!/^\d+$/.test(id)) return mesajGoster(mesaj, bulunamadi);
   try {
-    const cevap = await fetch(detayAdresi(id));
-    if (cevap.status === 404) return mesajGoster(mesaj, bulunamadi);
-    if (!cevap.ok) throw new Error(`Sunucu ${cevap.status} döndü`);
-    detayiGoster(await cevap.json());
+    detayiGoster(await iste(`/sikayetler/${id}`));
     mesajGoster(mesaj, "");
   } catch (hata) {
     console.error(hata);
-    mesajGoster(mesaj, "Şikâyet yüklenemedi. Bağlantını kontrol edip sayfayı yenile.");
+    mesajGoster(mesaj, hata.kod === 404 ? bulunamadi : hata.message);
   }
 }
 
