@@ -11,6 +11,9 @@ const DURUM_ADLARI = {
 const liste = document.querySelector("#kart-listesi");
 const mesaj = document.querySelector("#liste-mesaji");
 const kalip = document.querySelector("#kart-kalibi");
+const aramaKutusu = document.querySelector("#arama");
+
+let sikayetler = [];
 
 // Veride UTC olan tarih, ziyaretçinin kendi saat dilimine göre yazılır.
 const tarihBicimi = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long" });
@@ -39,18 +42,34 @@ function mesajGoster(metin) {
   mesaj.hidden = metin === "";
 }
 
-async function sikayetleriGoster() {
+// Kullanıcı adlarında ı ve İ bulunmaz, ama Türkçe klavye yazabilir. İkisi de "i" sayılır.
+function sadelestir(metin) {
+  return metin.trim().replace(/[ıİ]/g, "i").toLowerCase();
+}
+
+function listeyiGoster() {
+  const aranan = sadelestir(aramaKutusu.value);
+  const uyanlar = sikayetler.filter((s) => sadelestir(s.sikayetEdilen).includes(aranan));
+
+  liste.replaceChildren(...uyanlar.map(kartOlustur));
+  if (sikayetler.length === 0) mesajGoster("Henüz şikâyet yok");
+  else if (uyanlar.length === 0) mesajGoster("Bu ada uyan şikâyet yok. Adın bir bölümünü yazmayı dene.");
+  else mesajGoster("");
+}
+
+async function sikayetleriYukle() {
   try {
     const cevap = await fetch(VERI_ADRESI);
     if (!cevap.ok) throw new Error(`Sunucu ${cevap.status} döndü`);
-    const sikayetler = await cevap.json();
+    sikayetler = await cevap.json();
+    listeyiGoster();
 
-    liste.replaceChildren(...sikayetler.map(kartOlustur));
-    mesajGoster(sikayetler.length === 0 ? "Henüz şikâyet yok" : "");
+    // Veri gelmeden arama yapılırsa "yükleniyor" yazısı kaybolmasın diye burada bağlanır.
+    aramaKutusu.addEventListener("input", listeyiGoster);
   } catch (hata) {
     console.error(hata);
     mesajGoster("Şikâyetler yüklenemedi. Bağlantını kontrol edip sayfayı yenile.");
   }
 }
 
-sikayetleriGoster();
+sikayetleriYukle();
