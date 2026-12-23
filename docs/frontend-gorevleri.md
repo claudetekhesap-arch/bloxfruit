@@ -17,10 +17,10 @@ Sayfaları **Live Server** ile aç; çift tıklayarak açarsan `fetch` örnek ve
 ### 2. Kartları veriden oluştur
 `frontend/app.js` dosyasını oluştur.
 
-- [ ] `fetch("ornek-veri/sikayetler.json")` ile veriyi oku
-- [ ] Her şikâyet için bir kart oluştur, yazıları `textContent` ile ekle
-- [ ] Elle yazdığın kartları sil
-- [ ] Hiç şikâyet yoksa "Henüz şikâyet yok" yaz
+- [x] `fetch("ornek-veri/sikayetler.json")` ile veriyi oku
+- [x] Her şikâyet için bir kart oluştur, yazıları `textContent` ile ekle
+- [x] Elle yazdığın kartları sil
+- [x] Hiç şikâyet yoksa "Henüz şikâyet yok" yaz
 
 ### 3. Arama
 - [ ] Kutuya yazınca yalnızca adı uyan oyuncular kalıyor
