@@ -1,0 +1,270 @@
+/* Yazı tipleri. "latin-ext" dosyaları ğ, ş, İ gibi harfler için gerekir. */
+@font-face {
+  font-family: "Paytone One";
+  src: url("fontlar/paytone-one-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Paytone One";
+  src: url("fontlar/paytone-one-latin-ext-400-normal.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-02AF, U+1E00-1EFF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fontlar/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fontlar/atkinson-hyperlegible-next-latin-ext-400-normal.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-02AF, U+1E00-1EFF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fontlar/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fontlar/atkinson-hyperlegible-next-latin-ext-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-02AF, U+1E00-1EFF;
+}
+
+:root {
+  --derin-deniz: #0a2f57;
+  --sig-su: #dcecf1;
+  --yelken: #ffffff;
+  --murekkep: #10263b;
+  --soluk: #48607a;
+  --halat: #9db8c6;
+
+  --sari: #ffc928;
+  --kirmizi: #d4252f;
+  --mavi: #1c62c4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sig-su);
+  color: var(--murekkep);
+  font: 1.0625rem/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+
+main { flex: 1; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+h1, h2, .site-adi {
+  font-family: "Paytone One", Impact, sans-serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.sayfa {
+  width: min(100% - 2.5rem, 66rem);
+  margin-inline: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sari);
+  outline-offset: 3px;
+}
+
+/* Klavye kullananlar için: yalnızca odaklanınca görünür. */
+.atla {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: .5rem 1rem;
+  background: var(--sari);
+  color: var(--murekkep);
+}
+.atla:focus { top: 1rem; }
+
+/* Üst menü */
+.ust { background: var(--yelken); }
+
+.ust-ic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  padding-block: 1rem;
+}
+
+.site-adi {
+  color: var(--derin-deniz);
+  font-size: 1.35rem;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem clamp(.8rem, 3vw, 1.5rem);
+}
+.menu a {
+  color: var(--derin-deniz);
+  font-weight: 700;
+  text-underline-offset: .35em;
+  text-decoration-thickness: 3px;
+}
+.menu span { color: var(--soluk); }
+.menu small { font-size: .8rem; }
+
+/* Durumlar. Sınıf adı, verideki "durum" değeriyle aynıdır: durum-banlandi gibi.
+   Bayraklar gerçek denizci işaret bayraklarıdır:
+   Q giriş izni bekliyor, K konuşmak istiyor, B tehlikeli yük, N hayır. */
+.durum-bekliyor {
+  --yazi: #855600;
+  --desen: var(--sari);
+}
+.durum-inceleniyor {
+  --yazi: #1553a8;
+  --desen: linear-gradient(90deg, var(--sari) 50%, var(--mavi) 50%);
+}
+.durum-banlandi {
+  --yazi: #b81722;
+  --desen: var(--kirmizi);
+  --kesim: polygon(0 0, 100% 0, 74% 50%, 100% 100%, 0 100%);
+}
+.durum-reddedildi {
+  --yazi: var(--soluk);
+  --desen: repeating-conic-gradient(var(--mavi) 0 25%, white 0 50%) 0 0 / 50% 50%;
+}
+
+.bayrak {
+  display: block;
+  width: 3.5rem;
+  aspect-ratio: 4 / 3;
+  background: var(--desen);
+  clip-path: var(--kesim, none);
+}
+
+/* Tanıtım */
+.tanitim {
+  background: var(--derin-deniz);
+  color: white;
+}
+
+.tanitim-ic {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 3rem;
+}
+
+.tanitim h1 {
+  max-width: 15ch;
+  font-size: clamp(2.1rem, 1.4rem + 3.2vw, 3.75rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.tanitim h1 + p {
+  max-width: 42ch;
+  margin-top: 1.25rem;
+  font-size: 1.15rem;
+}
+.tanitim h2 { font-size: 1.3rem; }
+
+/* Bayraklar soldaki halata asılıdır. */
+.bayrak-listesi {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  border-left: 3px solid var(--halat);
+}
+.bayrak-listesi li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+.bayrak-listesi p { line-height: 1.35; }
+.bayrak-listesi strong { display: block; }
+
+/* Şikâyet kartları */
+.sikayetler { padding-block: 3rem 4rem; }
+.sikayetler h2 { font-size: 1.9rem; }
+
+.kart-listesi {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.kart {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 1.5rem 1.5rem 0;
+  background: var(--yelken);
+  border-left: 5px solid var(--derin-deniz);
+}
+.kart .bayrak { width: 5.5rem; }
+
+.kart article {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .5rem 1rem;
+  min-width: 0;
+}
+.kart h3 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.durum {
+  color: var(--yazi);
+  font-weight: 700;
+}
+.aciklama {
+  grid-column: 1 / -1;
+  max-width: 65ch;
+  overflow-wrap: anywhere;
+}
+.bilgi {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  color: var(--soluk);
+  font-size: .95rem;
+}
+
+/* Alt bilgi */
+.alt {
+  padding-block: 1.5rem;
+  background: var(--yelken);
+}
+
+@media (min-width: 52rem) {
+  .tanitim-ic {
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding-block: 4.5rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  .kart {
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+  .kart .bayrak { width: 3.25rem; }
+  .kart article { grid-template-columns: 1fr; }
+  .menu { font-size: .95rem; }
+  .menu small { display: block; line-height: 1; }
+  .bilgi { column-gap: 1rem; }
+}
